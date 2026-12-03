@@ -8,17 +8,81 @@ import "./style.css";
 
 const app = document.getElementById("app");
 
-function render() {
-  app.replaceChildren(
-    renderTaskForm(onSubmit), 
-    renderTaskList(state.tasks)
-  );
+function createHeader() {
+  const header = document.createElement("header");
+  header.className = "app-header";
+
+  const brand = document.createElement("a");
+  brand.className = "app-header__brand";
+  brand.href = "#main-content";
+  brand.setAttribute("aria-label", "TaskSpot home");
+
+  const mark = document.createElement("span");
+  mark.className = "app-header__mark";
+  mark.setAttribute("aria-hidden", "true");
+  mark.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="m5.5 12.5 4.1 4.1L18.8 7.4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const name = document.createElement("span");
+  name.className = "app-header__name";
+  name.textContent = "taskspot";
+  brand.append(mark, name);
+
+  const status = document.createElement("span");
+  status.className = "app-header__status";
+  status.innerHTML = '<span class="app-header__status-dot" aria-hidden="true"></span><span>Your personal space</span>';
+
+  header.append(brand, status);
+  return header;
+}
+
+function createIntro() {
+  const intro = document.createElement("section");
+  intro.className = "page-intro";
+  intro.setAttribute("aria-labelledby", "page-title");
+
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "page-intro__eyebrow";
+  eyebrow.textContent = "A little more clarity";
+
+  const title = document.createElement("h1");
+  title.className = "page-intro__title";
+  title.id = "page-title";
+  title.append("Make space for ");
+  const accent = document.createElement("span");
+  accent.className = "page-intro__title-accent";
+  accent.textContent = "what matters.";
+  title.append(accent);
+
+  const description = document.createElement("p");
+  description.className = "page-intro__description";
+  description.textContent = "Capture the things on your mind and take them one step at a time.";
+
+  intro.append(eyebrow, title, description);
+  return intro;
 }
 
 function onSubmit(title) {
   addTask(state.tasks, title);
   saveTasks(state.tasks);
   render();
+}
+
+function render() {
+  const main = document.createElement("main");
+  main.className = "app-main";
+  main.id = "main-content";
+
+  const workspace = document.createElement("div");
+  workspace.className = "workspace";
+  workspace.append(renderTaskForm(onSubmit), renderTaskList(state.tasks));
+
+  main.append(createIntro(), workspace);
+
+  const footer = document.createElement("footer");
+  footer.className = "app-footer";
+  footer.textContent = "One task at a time. You’ve got this.";
+
+  app.replaceChildren(createHeader(), main, footer);
 }
 
 render();

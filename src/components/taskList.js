@@ -1,18 +1,67 @@
 export function renderTaskList(tasks) {
-  const ul = document.createElement("ul");
+  const section = document.createElement("section");
+  section.className = "task-list";
+  section.setAttribute("aria-labelledby", "task-list-heading");
+
+  const header = document.createElement("div");
+  header.className = "task-list__header";
+
+  const heading = document.createElement("h2");
+  heading.className = "task-list__heading";
+  heading.id = "task-list-heading";
+  heading.textContent = "Your tasks";
+
+  const count = document.createElement("span");
+  count.className = "task-list__count";
+  count.setAttribute("aria-label", `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`);
+  count.textContent = String(tasks.length);
+  header.append(heading, count);
+  section.append(header);
 
   if (tasks.length === 0) {
-    const empty = document.createElement("p");
-    empty.textContent = "no task to see";
-    return empty;
+    const empty = document.createElement("div");
+    empty.className = "task-list__empty";
+    empty.setAttribute("role", "status");
+
+    const icon = document.createElement("span");
+    icon.className = "task-list__empty-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "✦";
+
+    const title = document.createElement("p");
+    title.className = "task-list__empty-title";
+    title.textContent = "Nothing on your list yet";
+
+    const description = document.createElement("p");
+    description.className = "task-list__empty-description";
+    description.textContent = "Add a task above and make a little progress.";
+
+    empty.append(icon, title, description);
+    section.append(empty);
+    return section;
   }
 
+  const list = document.createElement("ul");
+  list.className = "task-list__items";
+  list.setAttribute("aria-label", "Task list");
+
   tasks.forEach((task) => {
-    const li = document.createElement("li");
-    li.dataset.id = task.id;
-    li.textContent = task.title;
-    ul.appendChild(li);
+    const item = document.createElement("li");
+    item.className = "task-list__item";
+    item.dataset.id = task.id;
+
+    const marker = document.createElement("span");
+    marker.className = "task-list__marker";
+    marker.setAttribute("aria-hidden", "true");
+
+    const title = document.createElement("span");
+    title.className = "task-list__title";
+    title.textContent = task.title;
+
+    item.append(marker, title);
+    list.appendChild(item);
   });
 
-  return ul;
+  section.append(list);
+  return section;
 }
