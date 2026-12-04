@@ -1,7 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
-@import url(./assets/styles/main.css);
-@import url(./assets/styles/taskForm.css);
-@import url(./assets/styles/taskList.css);
+
+@import "./assets/styles/header.css";
+@import "./assets/styles/main.css";
+@import "./assets/styles/taskForm.css";
+@import "./assets/styles/taskList.css";
 
 :root {
   font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
