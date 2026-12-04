@@ -1,10 +1,10 @@
 import { renderTaskForm } from "./components/taskForm.js";
 import { renderTaskList } from "./components/taskList.js";
 import { state } from "./core/state.js";
-import { loadTasks, saveTasks } from "./core/storage.js";
+import { saveTasks } from "./core/storage.js";
 import { addTask } from "./core/task.js";
 
-import "./style.css";
+import "./base.css";
 
 const app = document.getElementById("app");
 
