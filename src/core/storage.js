@@ -5,13 +5,17 @@ export function saveTasks(tasks) {
 }
 
 export function loadTasks() {
+  if (typeof localStorage === 'undefined') return []
+
   const item = localStorage.getItem(STORAGE_KEY);
   if (!item) return [];
+  
   try {
     const parsed = JSON.parse(item);
     if (!Array.isArray(parsed)) return [];
     return parsed
   } catch (e) {
-    console.warn("faild to parse localStorage", e);
+    console.warn("failed to parse localStorage", e);
+    return []
   }
 }

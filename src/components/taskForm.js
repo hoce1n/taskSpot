@@ -15,6 +15,9 @@ export function renderTaskForm(onSubmit) {
   const form = document.createElement("form");
   form.className = "task-form__controls";
 
+  const wrapper = document.createElement("div")
+  wrapper.className = "task-form__wrapper"
+
   const input = document.createElement("input");
   input.className = "task-form__input";
   input.type = "text";
@@ -23,6 +26,9 @@ export function renderTaskForm(onSubmit) {
   input.setAttribute("aria-label", "Task title");
   input.autocomplete = "off";
   input.required = true;
+
+  const error = document.createElement("p")
+  error.className = "task-form__error"
 
   const button = document.createElement("button");
   button.className = "task-form__button";
@@ -40,12 +46,15 @@ export function renderTaskForm(onSubmit) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!input.value) return;
-    onSubmit(input.value.trim());
+    const result = onSubmit(input.value.trim());
+    if (!result.ok) {
+      error.textContent = result.reason
+    }
     input.value = "";
     input.focus();
   });
-
-  form.append(input, button);
+  wrapper.append(input, button)
+  form.append(wrapper, error);
   section.append(heading, hint, form);
   return section;
 }

@@ -3,7 +3,7 @@
 .task-list {
   padding-top: 25px;
 
-  .task-list__header {
+  &__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -11,7 +11,7 @@
     margin-bottom: 14px;
   }
   
-  .task-list__heading {
+  &__heading {
     margin: 0;
     color: $color-ink;
     font-family: "Manrope", ui-sans-serif, sans-serif;
@@ -20,7 +20,7 @@
     letter-spacing: -0.25px;
   }
   
-  .task-list__count {
+  &__count {
     min-width: 27px;
     height: 25px;
     display: inline-grid;
@@ -33,7 +33,7 @@
     font-weight: 700;
   }
   
-  .task-list__items {
+  &__items {
     display: grid;
     gap: 9px;
     margin: 0;
@@ -41,9 +41,10 @@
     list-style: none;
   }
   
-  .task-list__item {
+  &__item {
     min-height: 58px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 13px;
     padding: 12px 15px;
@@ -57,13 +58,33 @@
     transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   }
   
-  .task-list__item:hover {
+  &__item:hover {
     border-color: #ddd9f2;
     box-shadow: 0 5px 15px rgba(45, 38, 94, 0.045);
     transform: translateY(-1px);
   }
+
+  &__update {
+    border: 0;
+    background: transparent;
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
   
-  .task-list__marker {
+  &__marker {
     width: 19px;
     height: 19px;
     flex: 0 0 19px;
@@ -72,7 +93,7 @@
     background: #fbfaff;
   }
   
-  .task-list__empty {
+  &__empty {
     min-height: 155px;
     display: grid;
     place-content: center;
@@ -81,7 +102,7 @@
     text-align: center;
   }
   
-  .task-list__empty-icon {
+  &__empty-icon {
     width: 42px;
     height: 42px;
     display: grid;
@@ -94,14 +115,14 @@
     font-size: 18px;
   }
   
-  .task-list__empty-title {
+  &__empty-title {
     margin: 0;
     color: $color-ink;
     font-size: 14px;
     font-weight: 700;
   }
   
-  .task-list__empty-description {
+  &__empty-description {
     margin: 5px 0 0;
     color: $color-muted;
     font-size: 12px;

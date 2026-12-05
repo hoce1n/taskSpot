@@ -20,12 +20,25 @@
   }
   
   &__controls {
+    
+  }
+  
+  &__wrapper {
     display: flex;
     gap: 10px;
 
     @media (max-width: 640px) {
       flex-direction: column;
     }
+  }
+
+  &__error {
+    color: $color-red;
+    opacity: 0.7;
+    padding-left: 1rem;
+    letter-spacing: -0.55px;
+    font-weight: 300;
+    font-size: 14px;
   }
   
   &__input {
@@ -59,7 +72,7 @@
   &__button {
     min-width: 116px;
     height: 52px;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
@@ -75,7 +88,8 @@
     transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 
     @media (max-width: 640px) {
-      width: 100px;
+      width: 100% !important;
+      margin-top: 10px;
     }
   }
   

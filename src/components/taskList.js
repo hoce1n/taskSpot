@@ -1,4 +1,11 @@
-export function renderTaskList(tasks) {
+import { 
+  createIcons, 
+  Edit, 
+  Ellipsis, 
+  Trash 
+} from "lucide";
+
+export function renderTaskList(tasks, onEdit) {
   const section = document.createElement("section");
   section.className = "task-list";
   section.setAttribute("aria-labelledby", "task-list-heading");
