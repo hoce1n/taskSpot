@@ -1,0 +1,72 @@
+@use '../variables' as *;
+
+.app-header {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(225, 224, 235, 0.78);
+
+  @media (max-width: 640px) {
+    min-height: 72px;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: $color-ink;
+    text-decoration: none;
+  }
+
+  &__mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(145deg, #8e7df3, #5a4bcc);
+    box-shadow: 0 5px 12px rgba(105, 89, 217, 0.24);
+  }
+  
+  &__mark svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  &__name {
+    font-family: "Manrope", ui-sans-serif, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.55px;
+  }
+  
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #e7e6ef;
+    border-radius: 999px;
+    color: #666477;
+    background: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    font-weight: 600;
+
+    @media (max-width: 640px) {
+      padding: 7px 9px;
+      font-size: 11px;
+    }
+  }
+  
+  &__status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $color-green;
+    box-shadow: 0 0 0 3px rgba(82, 168, 132, 0.12);
+  }
+}
+
+

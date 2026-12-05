@@ -4,7 +4,7 @@ import { state } from "./core/state.js";
 import { saveTasks } from "./core/storage.js";
 import { addTask } from "./core/task.js";
 
-import "./base.css";
+import "./style.scss"
 
 const app = document.getElementById("app");
 
