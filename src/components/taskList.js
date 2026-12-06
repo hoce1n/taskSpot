@@ -4,6 +4,7 @@ import {
   Ellipsis,
   Trash,
 } from "lucide";
+import { openModal } from "./ui/dialog";
 
 export function renderTaskList(tasks, onEdit, onDelete) {
   const section = document.createElement("section");
@@ -107,8 +108,11 @@ export function renderTaskList(tasks, onEdit, onDelete) {
     };
 
     if (deleteButton || list.contains(deleteButton)) {
-      const item = deleteButton.closest(".task-list__item")
-      if (item) onDelete(item.dataset.id)
+      const item = deleteButton.closest(".task-list__item");
+      if (item) {
+        const title = item.querySelector(".task-list__title").textContent;
+        openModal(item.dataset.id, title, onDelete);
+      }
     }
 
   });

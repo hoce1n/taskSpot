@@ -65,9 +65,15 @@
   }
 
   &__update {
+    color: $color-muted;
   }
 
   &__delete {
+    color: $color-muted;
+  }
+
+  &__ellipsis {
+    color: $color-muted;
   }
 
   &__actions {

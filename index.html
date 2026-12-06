@@ -18,6 +18,25 @@
   </head>
   <body>
     <div id="app"></div>
+    <div class="modal" id="delete-modal" role="dialog" aria-modal="true"
+        aria-labelledby="delete-modal-title" hidden>
+      <div class="modal__backdrop" data-action="cancel"></div>
+      <div class="modal__content">
+        <h2 id="delete-modal-title" class="modal__title">Delete task?</h2>
+        <p class="modal__text">
+          "<span id="delete-modal-task-name"></span>" will be permanently removed.
+        </p>
+        <div class="modal__actions">
+          <button type="button" class="modal__btn modal__btn--cancel" data-action="cancel">
+            Cancel
+          </button>
+          <button type="button" class="modal__btn modal__btn--confirm" data-action="confirm">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
