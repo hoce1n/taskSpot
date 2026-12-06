@@ -5,7 +5,7 @@ import {
   Trash,
 } from "lucide";
 
-export function renderTaskList(tasks, onEdit) {
+export function renderTaskList(tasks, onEdit, onDelete) {
   const section = document.createElement("section");
   section.className = "task-list";
   section.setAttribute("aria-labelledby", "task-list-heading");
@@ -99,10 +99,18 @@ export function renderTaskList(tasks, onEdit) {
 
   list.addEventListener("click", (event) => {
     const editButton = event.target.closest('button[data-action="edit"]');
-    if (!editButton || !list.contains(editButton)) return;
+    const deleteButton = event.target.closest('button[data-action="delete"]')
 
-    const item = editButton.closest(".task-list__item");
-    if (item) onEdit(item.dataset.id);
+    if (editButton || list.contains(editButton)) {
+      const item = editButton.closest(".task-list__item");
+      if (item) onEdit(item.dataset.id);
+    };
+
+    if (deleteButton || list.contains(deleteButton)) {
+      const item = deleteButton.closest(".task-list__item")
+      if (item) onDelete(item.dataset.id)
+    }
+
   });
 
   section.append(list);

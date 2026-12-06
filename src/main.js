@@ -2,7 +2,7 @@ import { renderTaskForm } from "./components/taskForm.js";
 import { renderTaskList } from "./components/taskList.js";
 import { state } from "./core/state.js";
 import { saveTasks } from "./core/storage.js";
-import { addTask, updateTask } from "./core/task.js";
+import { addTask, deleteTask, updateTask } from "./core/task.js";
 
 import "./style.scss";
 
@@ -89,6 +89,12 @@ function onCancelEdit() {
   render();
 }
 
+function onDelete(id) {
+  deleteTask(state.tasks, id)
+  saveTasks(state.tasks)
+  render()
+}
+
 function render() {
   const main = document.createElement("main");
   main.className = "app-main";
@@ -98,7 +104,7 @@ function render() {
   workspace.className = "workspace";
   workspace.append(
     renderTaskForm(state, onSubmit, onCancelEdit),
-    renderTaskList(state.tasks, onEdit),
+    renderTaskList(state.tasks, onEdit, onDelete  ),
   );
 
   main.append(createIntro(), workspace);

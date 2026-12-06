@@ -40,3 +40,18 @@ export function updateTask(tasks, id, title) {
     data: task,
   }
 }
+
+export function deleteTask(tasks, id) {
+  const itemIndex = tasks.findIndex((task) => task.id === id)
+  if (itemIndex === -1) {
+    return {
+      ok: false,
+      reason: "Could not find that task."
+    }
+  }
+
+  return {
+    ok: true,
+    data: tasks.splice(itemIndex, 1)
+  }
+}
