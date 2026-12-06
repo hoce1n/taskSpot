@@ -79,15 +79,20 @@ export function renderTaskList(tasks, onEdit) {
     updateButton.setAttribute("aria-label", `Edit ${task.title}`);
     updateButton.innerHTML = '<i data-lucide="edit" width="16" height="16" aria-hidden="true"></i>';
 
-    const deleteEl = document.createElement("i");
-    deleteEl.className = "task-list__delete";
-    deleteEl.innerHTML = '<i data-lucide="trash" width="16" height="16"></i>';
+    const deleteButton = document.createElement("button")
+    deleteButton.className = "task-list__delete"
+    deleteButton.type = "button"
+    deleteButton.dataset.action = "delete"
+    deleteButton.setAttribute('aria-label', `Delete ${task.title}`)
+    deleteButton.innerHTML = '<i data-lucide="trash" width="16" height="16" aria-hidden="true"></i>'
 
-    const ellipsis = document.createElement("i");
-    ellipsis.className = "task-list__ellipsis";
-    ellipsis.innerHTML = '<i data-lucide="ellipsis" width="16" height="16"></i>';
+    const ellipsisButton = document.createElement("button")
+    ellipsisButton.classList = "task-list__ellipsis"
+    ellipsisButton.type = "button"
+    ellipsisButton.dataset.action = "ellipsis"
+    ellipsisButton.innerHTML = '<i data-lucide="ellipsis" width="16" height="16"></i>'
 
-    actions.append(updateButton, deleteEl, ellipsis);
+    actions.append(updateButton, deleteButton, ellipsisButton);
     item.append(wrapper, actions);
     list.appendChild(item);
   });

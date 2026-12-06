@@ -65,31 +65,14 @@
   }
 
   &__update {
-    display: grid;
-    place-items: center;
-    border: 0;
-    background: transparent;
-    margin-left: auto;
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    color: $color-muted;
-    cursor: pointer;
-    transition: color 160ms ease, background 160ms ease;
+  }
 
-    &:hover {
-      color: $color-accent;
-      background: $color-accent-soft;
-    }
-
-    &:focus-visible {
-      outline: 3px solid rgba(105, 89, 217, 0.3);
-      outline-offset: 2px;
-    }
+  &__delete {
   }
 
   &__actions {
     display: flex;
+    align-items: center;
     gap: 4px;
   }
 
