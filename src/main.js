@@ -2,9 +2,9 @@ import { renderTaskForm } from "./components/taskForm.js";
 import { renderTaskList } from "./components/taskList.js";
 import { state } from "./core/state.js";
 import { saveTasks } from "./core/storage.js";
-import { addTask } from "./core/task.js";
+import { addTask, updateTask } from "./core/task.js";
 
-import "./style.scss"
+import "./style.scss";
 
 const app = document.getElementById("app");
 
@@ -61,18 +61,32 @@ function createIntro() {
   return intro;
 }
 
-function onSubmit(title) {
-  const result = addTask(state.tasks, title);
+function onSubmit(title, editingTaskId) {
+  const result = editingTaskId
+    ? updateTask(state.tasks, editingTaskId, title)
+    : addTask(state.tasks, title);
+
   if (result.ok) {
     saveTasks(state.tasks);
+    state.editingTaskId = null;
     render();
   }
-  return result
+
+  return result;
 }
 
 function onEdit(id) {
-  state.editingTaskId = id
-  console.log("STATE", state.editingTaskId);
+  const task = state.tasks.find((item) => item.id === id);
+  if (!task) return;
+
+  state.editingTaskId = task.id;
+  render();
+  document.querySelector(".task-form__input")?.focus();
+}
+
+function onCancelEdit() {
+  state.editingTaskId = null;
+  render();
 }
 
 function render() {
@@ -82,7 +96,10 @@ function render() {
 
   const workspace = document.createElement("div");
   workspace.className = "workspace";
-  workspace.append(renderTaskForm(onSubmit), renderTaskList(state.tasks, onEdit));
+  workspace.append(
+    renderTaskForm(state, onSubmit, onCancelEdit),
+    renderTaskList(state.tasks, onEdit),
+  );
 
   main.append(createIntro(), workspace);
 

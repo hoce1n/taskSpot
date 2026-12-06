@@ -1,8 +1,8 @@
-import { 
-  createIcons, 
-  Edit, 
-  Ellipsis, 
-  Trash 
+import {
+  createIcons,
+  Edit,
+  Ellipsis,
+  Trash,
 } from "lucide";
 
 export function renderTaskList(tasks, onEdit) {
@@ -65,42 +65,47 @@ export function renderTaskList(tasks, onEdit) {
     title.className = "task-list__title";
     title.textContent = task.title;
 
-    const ellipsis = document.createElement("i")
-    ellipsis.className = "task-list__ellipsis"
-    ellipsis.innerHTML = '<i data-lucide="ellipsis" width="16" height="16"></i>'
+    const wrapper = document.createElement("div");
+    wrapper.className = "task-list__wrapper";
+    wrapper.append(marker, title);
 
-    
-    const deleteEl = document.createElement("i")
-    deleteEl.className = "task-list__delete"
-    deleteEl.innerHTML = '<i data-lucide="trash" width="16" height="16"></i>'
-    
-    const updateEl = document.createElement("i")
-    updateEl.className = "task-list__update"
-    updateEl.innerHTML = '<i data-lucide="edit" width="16" height="16"></i>'
+    const actions = document.createElement("div");
+    actions.className = "task-list__actions";
 
-    const actions = document.createElement("div")
-    actions.className = "task-list__actions"
-    const wrapper = document.createElement("div")
-    wrapper.className = "task-list__wrapper"
-    wrapper.append(marker, title)
-    actions.append(updateEl, deleteEl, ellipsis)
+    const updateButton = document.createElement("button");
+    updateButton.className = "task-list__update";
+    updateButton.type = "button";
+    updateButton.dataset.action = "edit";
+    updateButton.setAttribute("aria-label", `Edit ${task.title}`);
+    updateButton.innerHTML = '<i data-lucide="edit" width="16" height="16" aria-hidden="true"></i>';
+
+    const deleteEl = document.createElement("i");
+    deleteEl.className = "task-list__delete";
+    deleteEl.innerHTML = '<i data-lucide="trash" width="16" height="16"></i>';
+
+    const ellipsis = document.createElement("i");
+    ellipsis.className = "task-list__ellipsis";
+    ellipsis.innerHTML = '<i data-lucide="ellipsis" width="16" height="16"></i>';
+
+    actions.append(updateButton, deleteEl, ellipsis);
     item.append(wrapper, actions);
     list.appendChild(item);
   });
-  
+
+  list.addEventListener("click", (event) => {
+    const editButton = event.target.closest('button[data-action="edit"]');
+    if (!editButton || !list.contains(editButton)) return;
+
+    const item = editButton.closest(".task-list__item");
+    if (item) onEdit(item.dataset.id);
+  });
+
   section.append(list);
 
-  list.addEventListener("click", (e) => {
-    const item = e.target.closest("li")
-    console.log(onEdit(item.dataset.id));
-  })
-
   createIcons({
-    icons: {
-      Edit, Trash, Ellipsis
-    },
-    root: section
-  })
+    icons: { Edit, Trash, Ellipsis },
+    root: section,
+  });
 
   return section;
 }
