@@ -1,4 +1,4 @@
-export function renderTaskForm(onSubmit) {
+export function renderTaskForm(state, onSubmit) {
   const section = document.createElement("section");
   section.className = "task-form";
   section.setAttribute("aria-labelledby", "task-form-heading");

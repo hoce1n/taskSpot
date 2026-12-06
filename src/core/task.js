@@ -1,11 +1,18 @@
 export function addTask(tasks, title) {
   const cleanTitle = title.trim()
-  if (cleanTitle.length === 0) return
-
+  if (cleanTitle.length === 0) {
+    return {
+      ok: false,
+      reason: "task title can not be empty.",
+    }
+  }
   const task = {
     id: crypto.randomUUID(),
     title: cleanTitle,
     done: false,
-  };
-  return tasks.push(task);
+  }
+  return {
+    ok: true,
+    data: tasks.push(task)
+  }
 }

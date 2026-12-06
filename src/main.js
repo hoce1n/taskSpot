@@ -62,9 +62,17 @@ function createIntro() {
 }
 
 function onSubmit(title) {
-  addTask(state.tasks, title);
-  saveTasks(state.tasks);
-  render();
+  const result = addTask(state.tasks, title);
+  if (result.ok) {
+    saveTasks(state.tasks);
+    render();
+  }
+  return result
+}
+
+function onEdit(id) {
+  state.editingTaskId = id
+  console.log("STATE", state.editingTaskId);
 }
 
 function render() {
@@ -74,7 +82,7 @@ function render() {
 
   const workspace = document.createElement("div");
   workspace.className = "workspace";
-  workspace.append(renderTaskForm(onSubmit), renderTaskList(state.tasks));
+  workspace.append(renderTaskForm(onSubmit), renderTaskList(state.tasks, onEdit));
 
   main.append(createIntro(), workspace);
 
