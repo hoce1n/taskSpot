@@ -3,7 +3,6 @@ let lastFocused = null;
 let onConfirm = null;
 
 const deleteDialog = document.getElementById("delete-dialog")
-console.log(deleteDialog);
 
 const nameEl = document.getElementById("delete-dialog-task-name")
 const confirmBtn = document.querySelector('[data-action="confirm"]')
