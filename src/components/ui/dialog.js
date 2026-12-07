@@ -2,40 +2,42 @@ let pendingId = null;
 let lastFocused = null;
 let onConfirm = null;
 
-const modal = document.getElementById("delete-modal")
-const nameEl = document.getElementById("delete-modal-task-name")
+const deleteDialog = document.getElementById("delete-dialog")
+console.log(deleteDialog);
+
+const nameEl = document.getElementById("delete-dialog-task-name")
 const confirmBtn = document.querySelector('[data-action="confirm"]')
 
-function openModal(taskId, taskTitle, confirmCallback) {
+function openDialog(taskId, taskTitle, confirmCallback) {
   pendingId = taskId;
   onConfirm = confirmCallback;
   nameEl.textContent = taskTitle;
 
   lastFocused = document.activeElement;
-  modal.hidden = false;
-  document.body.classList.add("modal-open");
+  deleteDialog.hidden = false;
+  document.body.classList.add("dialog-open");
   confirmBtn.focus();                        
 }
 
-function closeModal() {
-  modal.hidden = true;
-  document.body.classList.remove("modal-open");
+function closeDialog() {
+  deleteDialog.hidden = true;
+  document.body.classList.remove("dialog-open");
   pendingId = null;
   onConfirm = null;
   if (lastFocused) lastFocused.focus();
 }
 
-modal.addEventListener("click", (e) => {
-    if (e.target.closest('[data-action="cancel"]')) closeModal();
+deleteDialog.addEventListener("click", (e) => {
+    if (e.target.closest('[data-action="cancel"]')) closeDialog();
 })
 
 confirmBtn.addEventListener("click", () => {
   if (pendingId !== null && onConfirm) onConfirm(pendingId);
-  closeModal();
+  closeDialog();
 })
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.hidden) closeModal();
+  if (e.key === "Escape" && !deleteDialog.hidden) closeDialog();
 });
 
-export { openModal, closeModal }
+export { openDialog, closeDialog }

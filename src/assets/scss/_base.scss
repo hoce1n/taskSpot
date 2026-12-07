@@ -86,9 +86,9 @@ input {
 }
 
 
-.modal[hidden] { display: none; }
+.dialog[hidden] { display: none; }
 
-.modal {
+.dialog {
   position: fixed;
   inset: 0;
   display: grid;
@@ -131,4 +131,4 @@ input {
 }
 
 
-body.modal-open { overflow: hidden; }
+body.dialog-open { overflow: hidden; }
