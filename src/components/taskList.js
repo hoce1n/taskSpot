@@ -4,9 +4,9 @@ import {
   Ellipsis,
   Trash,
 } from "lucide";
-import { openDialog } from "./ui/dialog";
+import { openDialog } from "./ui/dialog.js";
 
-export function renderTaskList(tasks, onEdit, onDelete) {
+export function renderTaskList(tasks, onEdit, onDelete, onToggle) {
   const section = document.createElement("section");
   section.className = "task-list";
   section.setAttribute("aria-labelledby", "task-list-heading");
@@ -21,8 +21,8 @@ export function renderTaskList(tasks, onEdit, onDelete) {
 
   const count = document.createElement("span");
   count.className = "task-list__count";
-  count.setAttribute("aria-label", `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`);
-  count.textContent = String(tasks.length);
+  count.setAttribute("aria-label", `${tasks.filter(task => !task.done).length} ${tasks.length === 1 ? "task" : "tasks"}`);
+  count.textContent = String(tasks.filter(task => !task.done).length);
   header.append(heading, count);
   section.append(header);
 
@@ -56,14 +56,17 @@ export function renderTaskList(tasks, onEdit, onDelete) {
   tasks.forEach((task) => {
     const item = document.createElement("li");
     item.className = "task-list__item";
+    if (task.done) item.classList.add("task-list__item--completed")
     item.dataset.id = task.id;
 
-    const marker = document.createElement("span");
+    const marker = document.createElement("input");
+    marker.type = "checkbox"
+    if (task.done) marker.checked = true
     marker.className = "task-list__marker";
-    marker.setAttribute("aria-hidden", "true");
 
     const title = document.createElement("span");
     title.className = "task-list__title";
+    if (task.done) item.classList.add("task-list__title--completed")
     title.textContent = task.title;
 
     const wrapper = document.createElement("div");
@@ -101,7 +104,8 @@ export function renderTaskList(tasks, onEdit, onDelete) {
   list.addEventListener("click", (event) => {
     const editButton = event.target.closest('button[data-action="edit"]');
     const deleteButton = event.target.closest('button[data-action="delete"]')
-
+    const checkbox = event.target.closest('input[type=checkbox]')
+    
     if (editButton || list.contains(editButton)) {
       const item = editButton.closest(".task-list__item");
       if (item) onEdit(item.dataset.id);
@@ -115,7 +119,12 @@ export function renderTaskList(tasks, onEdit, onDelete) {
       }
     }
 
+    if (checkbox || list.contains(checkbox)) {
+      const item = checkbox.closest(".task-list__item")
+      if (item) onToggle(item.dataset.id)
+    }
   });
+
 
   section.append(list);
 

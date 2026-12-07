@@ -64,6 +64,14 @@
     transform: translateY(-1px);
   }
 
+  &__item--completed {
+    opacity: 0.5;
+  }
+
+  &__title--completed {
+    text-decoration: line-through;
+  }
+
   &__update {
     color: $color-muted;
   }

@@ -26,7 +26,7 @@ export function updateTask(tasks, id, title) {
     }
   }
 
-  const task = tasks.find((item) => item.id === id)
+  const task = tasks.find(item => item.id === id)
   if (!task) {
     return {
       ok: false,
@@ -42,7 +42,7 @@ export function updateTask(tasks, id, title) {
 }
 
 export function deleteTask(tasks, id) {
-  const itemIndex = tasks.findIndex((task) => task.id === id)
+  const itemIndex = tasks.findIndex(task => task.id === id)
   if (itemIndex === -1) {
     return {
       ok: false,
@@ -53,5 +53,20 @@ export function deleteTask(tasks, id) {
   return {
     ok: true,
     data: tasks.splice(itemIndex, 1)
+  }
+}
+
+export function toggleTask(tasks, id) {
+  const itemIndex = tasks.findIndex(task => task.id === id)
+  if (itemIndex === -1) {
+    return {
+      ok: false,
+      reason: "Could not find that task."
+    }
+  }
+  
+  return {
+    ok: true,
+    data: tasks[itemIndex].done = !tasks[itemIndex].done
   }
 }
