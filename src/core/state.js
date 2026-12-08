@@ -1,6 +1,6 @@
-import { loadTasks } from "./storage.js";
-
 export const state = {
-  tasks: loadTasks(),
-  editingTaskId: null
+  tasks: [],
+  editingTaskId: null,
+  isLoading: true,
+  error: null
 };

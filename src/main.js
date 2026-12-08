@@ -3,6 +3,7 @@ import { renderTaskList } from "./components/taskList.js";
 import { state } from "./core/state.js";
 import { saveTasks } from "./core/storage.js";
 import { addTask, deleteTask, toggleTask, updateTask } from "./core/task.js";
+import { listTaks } from "./core/taskRepository.js";
 
 import "./style.scss";
 
@@ -101,17 +102,68 @@ function onToggle(id) {
   render()
 }
 
+function loadInitialTasks() {
+  state.isLoading = true
+  state.error = null // clear a stale error on retry
+  render()
+
+  listTaks()
+    .then((tasks) => {
+      state.tasks = tasks
+    })
+    .catch((error) => {
+      console.error(error)
+      state.error = "Could not load your tasks. please try again."
+    })
+    .finally(() => {
+      state.isLoading = false
+      render()
+    })
+}
+
+function createLoading() {
+  const el = document.createElement('p')
+  el.className = "status status--loading"
+  el.setAttribute("role", "status")
+  el.textContent = "lading your tasks..."
+  return el
+}
+
+function createError(message) {
+  const el = document.createElement("div")
+  el.className = "status status--error"
+  el.setAttribute("role", "alert")
+
+  const text = document.createElement('p')
+  text.textContent = message
+
+  const retry = document.createElement('button')
+  retry.type = "button"
+  retry.textContent = "Try again"
+
+  retry.addEventListener("click", loadInitialTasks)
+
+  el.append(text, retry)
+  return el
+}
+
 function render() {
   const main = document.createElement("main");
   main.className = "app-main";
   main.id = "main-content";
-
   const workspace = document.createElement("div");
   workspace.className = "workspace";
-  workspace.append(
-    renderTaskForm(state, onSubmit, onCancelEdit),
-    renderTaskList(state.tasks, onEdit, onDelete, onToggle),
-  );
+
+  if (state.isLoading) {
+    workspace.append(createLoading())
+  } else if (state.error) {
+    workspace.append(createError(state.error))
+  } else {
+    workspace.append(
+      renderTaskForm(state, onSubmit, onCancelEdit),
+      renderTaskList(state.tasks, onEdit, onDelete, onToggle),
+    );
+  }
 
   main.append(createIntro(), workspace);
 
@@ -123,3 +175,4 @@ function render() {
 }
 
 render();
+loadInitialTasks()
