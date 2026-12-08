@@ -160,9 +160,15 @@ function render() {
   workspace.className = "workspace";
 
   if (state.isLoading) {
-    workspace.append(createLoading())
+    workspace.append(
+      renderTaskForm(state, onSubmit, onCancelEdit),
+      createLoading()
+    )
   } else if (state.error) {
-    workspace.append(createError(state.error))
+    workspace.append(
+      renderTaskForm(state, onSubmit, onCancelEdit),
+      createError(state.error)
+    )
   } else {
     workspace.append(
       renderTaskForm(state, onSubmit, onCancelEdit),
