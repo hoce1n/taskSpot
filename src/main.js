@@ -1,3 +1,4 @@
+import { createIcons, Loader } from "lucide";
 import { renderTaskForm } from "./components/taskForm.js";
 import { renderTaskList } from "./components/taskList.js";
 import { state } from "./core/state.js";
@@ -125,7 +126,11 @@ function createLoading() {
   const el = document.createElement('p')
   el.className = "status status--loading"
   el.setAttribute("role", "status")
-  el.textContent = "lading your tasks..."
+  el.innerHTML = '<i data-lucide="loader" class="loader"></i>'
+  createIcons({
+    icons: { Loader },
+    root: el
+  })
   return el
 }
 

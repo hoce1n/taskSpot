@@ -75,6 +75,26 @@
     border-radius: 20px;
 
   }
+
+  .status {
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .loader {
+      animation: spin 1s linear infinite;
+    }
+  }
 }
 
 .app-footer {
